@@ -1,0 +1,17 @@
+name: Branch Creation Test
+
+on:
+  create:
+
+jobs:
+  branch-created:
+    if: github.event.ref_type == 'branch'
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Show event information
+        run: |
+          echo "GitHub Action triggered!"
+          echo "Branch: ${{ github.event.ref }}"
+          echo "Repository: ${{ github.repository }}"
+          echo "Triggered by: ${{ github.actor }}"
